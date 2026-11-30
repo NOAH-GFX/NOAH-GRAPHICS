@@ -1,0 +1,7 @@
+
+[build]
+  publish = "NOAH_GRAPHICS_AI_DEPLOY_PACKAGE/public"
+  functions = "NOAH_GRAPHICS_AI_DEPLOY_PACKAGE/netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
