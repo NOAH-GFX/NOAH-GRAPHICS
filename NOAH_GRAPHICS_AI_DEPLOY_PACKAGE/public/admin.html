@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<!-- saved from url=(0075)file:///C:/Users/wase/Downloads/noah-graphics-admin-deploy%20(2)/admin.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#03051e">
+<title>NOAH GRAPHICS — Admin</title>
+<link href="./NOAH GRAPHICS — Admin_files/css2" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#03051e radial-gradient(circle at 80% 0,rgba(26,56,255,.35),transparent 50%) no-repeat;color:#f1f5ff;font:500 15px/1.5 Poppins,'Noto Sans Ethiopic',sans-serif;min-height:100vh;padding:18px}
+.wrap{max-width:760px;margin:auto;display:grid;gap:16px}
+.card{background:#071347;border:1px solid #3156a5;border-radius:18px;padding:20px}
+h1{font-size:22px;font-weight:700}h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a{color:#93c5fd}
+.pill{font-size:12px;padding:4px 10px;border-radius:99px;background:#0b1d59;color:#bfdbfe}
+.pill.ok{color:#86efac}.pill.bad{color:#fca5a5}
+label{display:block;font-size:13px;color:#bfdbfe;margin-top:12px}
+input,select,textarea{display:block;width:100%;padding:11px;border-radius:10px;border:0;background:#fff;color:#111827;font:inherit;margin-top:5px}
+input[type=file]{background:transparent;color:#fff;padding:8px 0}
+.btn{border:0;border-radius:10px;padding:11px 16px;font:600 14px Poppins,'Noto Sans Ethiopic',sans-serif;color:#fff;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn-del{background:#dc2626!important;border:1px solid #fca5a5!important;display:inline-flex;align-items:center;gap:6px}
+.btn-del:hover{background:#b91c1c!important}
+.btn-add{background:#2563eb!important;border:1px solid #93c5fd!important;display:inline-flex;align-items:center;gap:6px}
+.btn-add:hover{background:#1d4ed8!important}
+
+.msg{margin-top:12px;font-size:14px;color:#bfdbfe;min-height:20px}.msg.bad{color:#fca5a5}.msg.ok{color:#86efac}
+.row{display:flex;gap:10px;align-items:center;background:#0b1d59;padding:10px;border-radius:12px;flex-wrap:wrap}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#03051e}
+.row .t{flex:1;min-width:140px}.row .t small{color:#93c5fd}
+.row .btn{padding:8px 10px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}.stat{background:#0b1d59;border:1px solid #24458d;border-radius:12px;padding:14px}.stat strong{display:block;font-size:25px;color:#fff}.stat span{font-size:12px;color:#bfdbfe}
+[hidden]{display:none!important}
+#prev{max-height:170px;border-radius:10px;margin-top:10px}
+</style></head><body>
+<main class="wrap">
+  <div class="card top"><div><h1>NOAH GRAPHICS · Admin</h1><a href="./index.html">← View website</a></div><span id="conn" class="pill ok">Connected ✓</span></div>
+
+  <form id="login" class="card" hidden="">
+    <h2>Sign in</h2>
+    <label>Email<input id="email" type="email" autocomplete="username" required=""></label>
+    <label>Password<input id="pass" type="password" autocomplete="current-password" required=""></label>
+    <button class="btn" type="submit" style="background:#2563eb;margin-top:14px;width:100%">Sign in</button>
+    <p id="lmsg" class="msg"></p>
+  </form>
+
+  <div id="dash" class="wrap" style="max-width:none">
+    <section class="card">
+      <h2>Profile photo · የፕሮፋይል ፎቶ</h2>
+      <p style="color:#bfdbfe;font-size:13px;margin-top:6px">Upload a photo to show it on the public website.</p>
+      <img id="profileCurrent" alt="Current profile photo" hidden style="width:120px;height:120px;object-fit:cover;border-radius:14px;margin-top:12px;border:1px solid #3156a5">
+      <label>Choose profile photo · ፎቶ ምረጥ<input id="profileFile" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <img id="profilePreview" alt="Preview" hidden style="max-height:170px;max-width:100%;object-fit:contain;border-radius:10px;margin-top:10px">
+      <button id="profileUpload" class="btn" type="button" style="background:#2563eb;margin-top:14px">Upload profile photo · ፎቶ ጫን</button>
+      <p id="profileMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Dashboard overview · አጠቃላይ እይታ</h2>
+      <p style="color:#bfdbfe;font-size:13px;margin-top:6px">A quick summary of your portfolio · የፖርትፎሊዮህ አጭር ማጠቃለያ</p>
+      <div class="stats">
+        <div class="stat"><strong id="statTotal">0</strong><span>Total designs · ጠቅላላ ስራዎች</span></div>
+        <div class="stat"><strong id="statCats">0</strong><span>Categories · ምድቦች</span></div>
+        <div class="stat"><strong id="statLatest">—</strong><span>Latest upload · የመጨረሻ የተጫነ</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Categories · ምድቦች</h2>
+      <label>Name in English<input id="newCatEn" maxlength="40" placeholder="Logo Design"></label>
+      <label>ስም በአማርኛ<input id="newCatAm" maxlength="40" placeholder="የሎጎ ዲዛይን"></label>
+      <button type="button" class="btn btn-add" id="addCat" style="margin-top:14px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add category · ምድብ ጨምር</button>
+      <div id="catList" style="margin-top:10px"></div>
+    </section>
+
+    <form id="form" class="card">
+      <h2 id="ftitle">Add a design · አዲስ ስራ ጨምር</h2>
+      <label>Title · ርዕስ<input id="title" required="" maxlength="100"></label>
+      <label>Category · ምድብ<select id="cat"><option value="poster">Social Media Poster</option><option value="business-card">Business Card</option><option value="banner">Banner Design</option><option value="cover">Cover Design</option><option value="thumbnail">Thumbnail Design</option></select></label>
+      <label>Description · መግለጫ<textarea id="desc" rows="3" maxlength="500"></textarea></label>
+      <label>Design image · ምስል<input id="img" type="file" accept="image/*"></label>
+      <img id="prev" alt="" src="blob:null/344dd088-2b0a-4848-9133-404d1b62f094">
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button id="save" class="btn" type="submit" style="background:#059669">Upload design</button>
+        <button id="cancel" class="btn" type="button" hidden="" style="background:#475569">Cancel edit</button>
+      </div>
+      <p id="msg" class="msg bad">Storage bucket missing — run supabase_setup.sql in Supabase → SQL Editor.</p>
+    </form>
+    <div class="card">
+      <div class="top"><h2>Manage designs · ስራዎችን አስተዳድር</h2><button id="out" class="btn" type="button" style="background:#991b1b">Sign out</button></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px">
+        <input id="searchDesigns" type="search" placeholder="Search designs · ስራ ፈልግ..." aria-label="Search designs" style="width:100%;padding:12px;border-radius:10px;background:#0b1538;color:white;border:1px solid #334779">
+        <select id="filterCategory" aria-label="Filter by category" style="width:100%;padding:12px;border-radius:10px;background:#0b1538;color:white;border:1px solid #334779">
+          <option value="">All categories · ሁሉም ምድቦች</option>
+          <option value="poster">Social Media Poster</option><option value="business-card">Business Card</option><option value="banner">Banner Design</option><option value="cover">Cover Design</option><option value="thumbnail">Thumbnail Design</option>
+        </select>
+      </div>
+      <p id="filterCount" style="color:#bfdbfe;font-size:13px;margin-top:9px"></p>
+      <div id="list" style="display:grid;gap:10px;margin-top:12px"></div>
+    </div>
+    <section class="card" id="designRequestsAdmin">
+      <div class="top"><h2>Design requests · የዲዛይን ትዕዛዞች</h2><button id="refreshRequests" class="btn" type="button" style="background:#1d4ed8">Refresh</button></div>
+      <p style="color:#bfdbfe;font-size:13px;margin-top:6px">Requests sent from the public website appear here.</p>
+      <div id="requestsList" style="display:grid;gap:10px;margin-top:14px"><p style="color:#bfdbfe">Loading requests…</p></div>
+      <p id="requestsMsg" class="msg"></p>
+    </section>
+    <section class="card" id="reviewsAdmin">
+      <div class="top"><h2>Customer reviews · የደንበኞች አስተያየት</h2><button id="refreshReviews" class="btn" type="button" style="background:#1d4ed8">Refresh</button></div>
+      <p style="color:#bfdbfe;font-size:13px;margin-top:6px">Approve a review before it becomes visible on the public website.</p>
+      <div id="reviewsList" style="display:grid;gap:10px;margin-top:14px"><p style="color:#bfdbfe">Loading reviews…</p></div>
+      <p id="reviewsMsg" class="msg"></p>
+    </section>
+    <section class="card" id="supportInbox">
+      <div class="top"><h2>Customer Support Inbox · የደንበኞች ውይይት</h2><button id="refreshSupport" class="btn" type="button" style="background:#1d4ed8">Refresh</button></div>
+      <p style="color:#bfdbfe;font-size:13px;margin-top:6px">Telegram customer conversations and message history.</p>
+      <div style="display:grid;grid-template-columns:minmax(180px,0.8fr) minmax(240px,1.4fr);gap:12px;margin-top:14px">
+        <div><h3 style="font-size:14px;margin-bottom:8px">Customers</h3><div id="supportCustomers" style="display:grid;gap:8px"><p style="color:#bfdbfe">Loading customers…</p></div></div>
+        <div><h3 id="supportConversationTitle" style="font-size:14px;margin-bottom:8px">Select a customer</h3><div id="supportConversation" style="display:grid;gap:8px;max-height:420px;overflow:auto;background:#030b2b;border-radius:12px;padding:10px;min-height:180px"><p style="color:#bfdbfe">Choose a customer to view messages.</p></div>
+          <form id="supportReplyForm" style="margin-top:10px" hidden>
+            <textarea id="supportReplyText" rows="3" placeholder="Write your reply…" required></textarea>
+            <button id="supportReplySend" class="btn" type="submit" style="background:#059669;margin-top:8px">Send reply</button>
+          </form>
+        </div>
+      </div>
+      <p id="supportMsg" class="msg"></p>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+const SB_URL='https://absixyoobssgdfctkftm.supabase.co', SB_KEY='sb_publishable__qrU5PGG37rTdw0w2FLgYw_1BUVo00A', ADMIN_UID='9703dee6-9c14-45af-a490-9c8e1cc92df8', T='portfolio_projects', B='portfolio-images';
+const sb=createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS={'poster':'Social Media Poster','business-card':'Business Card','banner':'Banner Design','cover':'Cover Design','thumbnail':'Thumbnail Design'};
+const TRASH='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14M10 11v6M14 11v6"/></svg>';
+const BASE_CATS=Object.keys(CATS);
+let catRows=[];
+async function loadCats(){
+  try{const {data,error}=await sb.from('categories').select('*').order('created_at');if(error)throw error;catRows=data||[]}catch(_){catRows=[]}
+  catRows.forEach(c=>{CATS[c.slug]=c.name_en});
+  const opts=Object.entries(CATS).map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+  const cur=$('cat').value;$('cat').innerHTML=opts;if(cur in CATS)$('cat').value=cur;
+  const fc=$('filterCategory'),fcur=fc.value;fc.innerHTML='<option value="">All categories · ሁሉም ምድቦች</option>'+opts;if(fcur in CATS)fc.value=fcur;
+  const list=$('catList');
+  list.innerHTML=catRows.length?catRows.map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0"><span>${esc(c.name_en)} · ${esc(c.name_am||'')}</span><button type="button" class="btn btn-del" data-delcat="${esc(c.slug)}">${TRASH}Delete</button></div>`).join(''):'<small>No custom categories yet · ተጨማሪ ምድብ የለም</small>';
+}
+let rows=[], editing=null;
+const say=(m,k)=>{$('msg').textContent=m;$('msg').className='msg '+(k||'')};
+const pathOf=u=>{const s=(u||'').split('/'+B+'/')[1];return s?decodeURIComponent(s.split('?')[0]):null};
+
+async function checkConn(){
+  try{const r=await fetch(SB_URL+'/auth/v1/health',{headers:{apikey:SB_KEY}});
+    if(!r.ok) throw 0; $('conn').textContent='Connected ✓';$('conn').className='pill ok';return true}
+  catch(_){$('conn').textContent='Cannot reach Supabase';$('conn').className='pill bad';
+    $('lmsg').textContent='Cannot reach Supabase. Check your internet/VPN/ad-blocker, and that the Supabase project is not paused (Supabase dashboard → Restore project).';$('lmsg').className='msg bad';return false}
+}
+/* Shrink big images so uploads are fast and reliable (keeps PNG transparency) */
+async function shrink(f,toWebp){
+  const lim=toWebp?100*1024:2.5*1024*1024;
+  if(f.size<lim||!/^image\/(png|jpeg|webp)$/.test(f.type)) return f;
+  try{
+    const bmp=await createImageBitmap(f);const k=Math.min(1,2400/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const type=toWebp?'image/webp':(f.type==='image/png'?'image/png':'image/jpeg');
+    const ext=type==='image/webp'?'.webp':(type==='image/png'?'.png':'.jpg');
+    const b=await new Promise(r=>c.toBlob(r,type,toWebp?.85:.9));
+    return b&&b.type===type&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,'')+ext,{type}):f;
+  }catch(_){return f}
+}
+async function load(){
+  await loadCats();
+  const {data,error}=await sb.from(T).select('*').order('created_at',{ascending:false});
+  if(error){say('Database error: '+error.message+' — run supabase_setup.sql in Supabase → SQL Editor.','bad');return}
+  rows=data;renderStats();renderList();
+}
+
+
+async function loadRequests(){
+  const box=$('requestsList');if(!box)return;
+  box.innerHTML='<p style="color:#bfdbfe">Loading…</p>';
+  const {data,error}=await sb.from('design_requests').select('*').order('created_at',{ascending:false});
+  if(error){box.innerHTML='<p style="color:#fca5a5">Could not load requests: '+esc(error.message)+'</p>';return}
+  box.innerHTML=data.length?'':'<p style="color:#bfdbfe">No design requests yet.</p>';
+  data.forEach(r=>{
+    const d=document.createElement('div');d.className='row';d.style.alignItems='flex-start';
+    const labels={new:'New',in_progress:'In progress',completed:'Completed',cancelled:'Cancelled'};
+    const options=Object.entries(labels).map(([v,label])=>`<option value="${v}" ${r.status===v?'selected':''}>${label}</option>`).join('');
+    d.innerHTML=`<div class="t"><b>${esc(r.customer_name)}</b><br><small style="color:#93c5fd">${esc(r.contact_info)} · ${esc(r.service_label||r.service)}</small><br><small>${esc(r.project_details)}</small><br><small>${r.created_at?new Date(r.created_at).toLocaleString():''} · ${esc(labels[r.status]||r.status)}</small></div><select data-request-status="${esc(r.id)}" aria-label="Request status" style="max-width:150px;margin:0">${options}</select><button class="btn btn-del" data-request-delete="${esc(r.id)}">${TRASH}Delete</button>`;
+    box.append(d);
+  });
+}
+$('refreshRequests')?.addEventListener('click',loadRequests);
+$('requestsList')?.addEventListener('change',async e=>{
+  const s=e.target.closest('select[data-request-status]');if(!s)return;
+  s.disabled=true;
+  const {error}=await sb.from('design_requests').update({status:s.value}).eq('id',s.dataset.requestStatus);
+  if(error){$('requestsMsg').textContent=error.message;$('requestsMsg').className='msg bad'}
+  else{$('requestsMsg').textContent='Request status updated ✓';$('requestsMsg').className='msg ok';await loadRequests()}
+});
+$('requestsList')?.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-request-delete]');if(!b)return;
+  if(!confirm('Delete this design request? This cannot be undone.'))return;
+  b.disabled=true;
+  const {error}=await sb.from('design_requests').delete().eq('id',b.dataset.requestDelete);
+  if(error){$('requestsMsg').textContent=error.message;$('requestsMsg').className='msg bad';b.disabled=false;return}
+  $('requestsMsg').textContent='Request deleted.';$('requestsMsg').className='msg ok';await loadRequests();
+});
+
+async function loadReviews(){
+  const box=$('reviewsList');if(!box)return;box.innerHTML='<p style="color:#bfdbfe">Loading…</p>';
+  const {data,error}=await sb.from('customer_reviews').select('*').order('created_at',{ascending:false});
+  if(error){box.innerHTML='<p style="color:#fca5a5">Could not load reviews: '+esc(error.message)+'</p>';return}
+  box.innerHTML=data.length?'':'<p style="color:#bfdbfe">No reviews have been submitted yet.</p>';
+  data.forEach(r=>{const d=document.createElement('div');d.className='row';d.style.alignItems='flex-start';
+    const stars='★'.repeat(Number(r.rating))+'☆'.repeat(5-Number(r.rating));
+    const target=r.review_type==='poster'?'Poster: '+(r.design_title||'Selected design'):(r.review_type==='delivered'?'Delivered work: '+(r.design_title||'Completed work'):'General review');
+    d.innerHTML=`<div class="t"><b>${esc(r.customer_name)}</b> <span style="color:#facc15">${stars}</span><br><small style="color:#93c5fd">${esc(target)}</small><br><small>${esc(r.comment)}</small><br><small>${r.created_at?new Date(r.created_at).toLocaleString():''} · ${r.approved?'Approved':'Pending'}</small></div>`+(r.approved?'':`<button class="btn" data-review-action="approve" data-id="${esc(r.id)}" style="background:#059669">Approve</button>`)+`<button class="btn btn-del" data-review-action="delete" data-id="${esc(r.id)}">${TRASH}Delete</button>`;
+    box.append(d);
+  });
+}
+$('refreshReviews')?.addEventListener('click',loadReviews);
+$('reviewsList')?.addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-review-action]');if(!b)return;
+  b.disabled=true;const id=b.dataset.id;
+  const result=b.dataset.reviewAction==='approve'?await sb.from('customer_reviews').update({approved:true}).eq('id',id):await sb.from('customer_reviews').delete().eq('id',id);
+  if(result.error){$('reviewsMsg').textContent=result.error.message;$('reviewsMsg').className='msg bad';b.disabled=false;return}
+  $('reviewsMsg').textContent=b.dataset.reviewAction==='approve'?'Review approved and now public.':'Review deleted.';$('reviewsMsg').className='msg ok';await loadReviews();
+});
+
+$('addCat').addEventListener('click',async()=>{
+  const en=$('newCatEn').value.trim(),am=$('newCatAm').value.trim()||en;
+  const slug=en.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+  if(!slug){say('Write the category name in English (letters or numbers).','bad');return}
+  if(CATS[slug]){say('That category already exists.','bad');return}
+  const r=await sb.from('categories').insert({slug,name_en:en,name_am:am});
+  if(r.error){say('Could not add category: '+r.error.message+' — run categories_setup.sql in Supabase → SQL Editor.','bad');return}
+  $('newCatEn').value='';$('newCatAm').value='';await loadCats();say('Category added ✓ — it will show on your website.','ok');
+});
+$('catList').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-delcat]');if(!b)return;
+  const slug=b.dataset.delcat;
+  if(rows.some(r=>r.category===slug)){say('Move or delete the designs in this category first.','bad');return}
+  if(!confirm('Delete this category?'))return;
+  const r=await sb.from('categories').delete().eq('slug',slug);
+  if(r.error){say(r.error.message,'bad');return}
+  delete CATS[slug];await loadCats();say('Category deleted ✓','ok');
+});
+
+function renderStats(){
+  $('statTotal').textContent=rows.length;
+  $('statCats').textContent=new Set(rows.map(r=>r.category).filter(Boolean)).size;
+  const latest=rows.find(r=>r.created_at);
+  $('statLatest').textContent=latest?new Date(latest.created_at).toLocaleDateString():'—';
+}
+function renderList(){
+  const box=$('list');
+  const q=($('searchDesigns')?.value||'').trim().toLocaleLowerCase();
+  const cat=$('filterCategory')?.value||'';
+  const filtered=rows.filter(r=>{
+    const hay=[r.title,r.description,CATS[r.category]||r.category].join(' ').toLocaleLowerCase();
+    return (!q||hay.includes(q))&&(!cat||r.category===cat);
+  });
+  $('filterCount').textContent=`Showing ${filtered.length} of ${rows.length} designs · ${filtered.length} ከ ${rows.length} ስራዎች`;
+  box.innerHTML=filtered.length?'':'<p style="color:#bfdbfe">No matching designs · የተፈለገው ስራ አልተገኘም።</p>';
+  filtered.forEach(r=>{const d=document.createElement('div');d.className='row';
+    d.innerHTML=`<img src="${esc(r.image_url)}" alt=""><div class="t"><b>${esc(r.title)}</b><br><small>${esc(CATS[r.category]||r.category)}</small></div><button class="btn" data-a="edit" data-id="${esc(r.id)}" style="background:#1d4ed8">Edit · አስተካክል</button><button class="btn" data-a="rename" data-id="${esc(r.id)}" style="background:#7c3aed">Rename · ስም ቀይር</button><button class="btn btn-del" data-a="del" data-id="${esc(r.id)}">${TRASH}Delete · ሰርዝ</button>`;
+    box.append(d)});
+}
+$('searchDesigns').addEventListener('input',renderList);
+$('filterCategory').addEventListener('change',renderList);
+function resetForm(){editing=null;$('form').reset();$('prev').hidden=true;$('ftitle').textContent='Add a design · አዲስ ስራ ጨምር';$('save').textContent='Upload design';$('cancel').hidden=true}
+$('cancel').onclick=()=>{resetForm();say('')};
+$('img').onchange=()=>{const f=$('img').files[0];if(f){$('prev').src=URL.createObjectURL(f);$('prev').hidden=false}};
+
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const r=rows.find(x=>x.id===b.dataset.id);if(!r)return;
+  if(b.dataset.a==='edit'){
+    editing=r;$('title').value=r.title;$('cat').value=r.category;$('desc').value=r.description||'';$('img').value='';
+    $('prev').src=r.image_url;$('prev').hidden=false;$('ftitle').textContent='Edit design · ስራውን አስተካክል';$('save').textContent='Save changes';$('cancel').hidden=false;
+    $('form').scrollIntoView({behavior:'smooth'});say('Editing "'+r.title+'". Choose a new image only to replace it.');
+  }else if(b.dataset.a==='rename'){
+    const t=prompt('New name · አዲስ ስም:',r.title);if(t===null||!t.trim())return;
+    const {error}=await sb.from(T).update({title:t.trim()}).eq('id',r.id);
+    if(error){say(error.message,'bad');return}await load();say('Renamed ✓','ok');
+  }else{
+    if(!confirm('Delete "'+r.title+'"? This cannot be undone.'))return;
+    const {error}=await sb.from(T).delete().eq('id',r.id);
+    if(error){say(error.message,'bad');return}
+    const p=pathOf(r.image_url);if(p)await sb.storage.from(B).remove([p]);
+    if(editing&&editing.id===r.id)resetForm();await load();say('Deleted ✓','ok');
+  }
+});
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const was=!!editing;let f=$('img').files[0];
+  if(!was&&!f){say('Please choose an image.','bad');return}
+  if(f&&!f.type.startsWith('image/')){say('Please choose an image file.','bad');return}
+  $('save').disabled=true;say('Saving…');
+  try{
+    let image_url=was?editing.image_url:null,old=null;
+    if(f){
+      f=await shrink(f,true);
+      if(f.size>12*1024*1024) throw new Error('Image is still larger than 12 MB. Please use a smaller image.');
+      const ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const path=crypto.randomUUID()+'.'+ext;
+      const up=await sb.storage.from(B).upload(path,f,{upsert:false,contentType:f.type});
+      if(up.error) throw up.error;
+      image_url=sb.storage.from(B).getPublicUrl(path).data.publicUrl;
+      if(was) old=pathOf(editing.image_url);
+    }
+    const rec={title:$('title').value.trim(),category:$('cat').value,description:$('desc').value.trim(),image_url};
+    const r=was?await sb.from(T).update(rec).eq('id',editing.id):await sb.from(T).insert(rec);
+    if(r.error) throw r.error;
+    if(old) await sb.storage.from(B).remove([old]);
+    resetForm();await load();say(was?'Changes saved ✓':'Design added ✓ — it is now live on your website.','ok');
+  }catch(err){
+    let m=err.message||String(err);
+    if(/failed to fetch|networkerror|load failed/i.test(m)) m='Could not reach Supabase while uploading. Check internet/VPN/ad-blocker, that the project is not paused, or try another browser.';
+    else if(/bucket not found/i.test(m)) m='Storage bucket missing — run supabase_setup.sql in Supabase → SQL Editor.';
+    else if(/row-level security|not authorized|unauthorized/i.test(m)) m='Not allowed: sign in with the admin account, and make sure supabase_setup.sql used your account UID.';
+    say(m,'bad');
+  }
+  $('save').disabled=false;
+});
+
+
+// TELEGRAM SUPPORT INBOX
+let supportRows = [];
+let selectedSupportCustomer = null;
+function renderSupportCustomers(){
+  const box=$('supportCustomers');
+  const byCustomer=new Map();
+  for(const m of supportRows){
+    const id=String(m.customer_chat_id);
+    if(!byCustomer.has(id)) byCustomer.set(id,{id,name:m.customer_name||'Customer',latest:m});
+    else if(new Date(m.created_at)>new Date(byCustomer.get(id).latest.created_at)) byCustomer.get(id).latest=m;
+    if(m.customer_name) byCustomer.get(id).name=m.customer_name;
+  }
+  const customers=[...byCustomer.values()].sort((a,b)=>new Date(b.latest.created_at)-new Date(a.latest.created_at));
+  box.innerHTML=customers.length?'':'<p style="color:#bfdbfe">No customer messages yet.</p>';
+  customers.forEach(c=>{
+    const b=document.createElement('button');b.type='button';b.className='row';b.style.cssText='text-align:left;color:white;border:1px solid #24458d;cursor:pointer;width:100%;';
+    b.innerHTML=`<span class="t"><b>${esc(c.name)}</b><br><small>Chat ID: ${esc(c.id)}</small><br><small>${esc(c.latest.message_text||'['+c.latest.message_type+']')}</small></span>`;
+    b.addEventListener('click',()=>openSupportConversation(c.id,c.name));box.append(b);
+  });
+}
+async function loadSupport(){
+  const box=$('supportCustomers');box.innerHTML='<p style="color:#bfdbfe">Loading…</p>';
+  const {data,error}=await sb.from('support_messages').select('*').order('created_at',{ascending:true}).limit(1000);
+  if(error){box.innerHTML='<p style="color:#fca5a5">Could not load inbox: '+esc(error.message)+'</p>';return}
+  supportRows=data||[];renderSupportCustomers();
+  if(selectedSupportCustomer){const row=supportRows.find(m=>String(m.customer_chat_id)===selectedSupportCustomer);if(row)await openSupportConversation(selectedSupportCustomer,row.customer_name||'Customer',false)}
+}
+async function openSupportConversation(chatId,name,updateTitle=true){
+  selectedSupportCustomer=String(chatId);
+  if(updateTitle)$('supportConversationTitle').textContent=name+' · '+chatId;
+  const box=$('supportConversation');
+  const messages=supportRows.filter(m=>String(m.customer_chat_id)===selectedSupportCustomer);
+  box.innerHTML=messages.length?'':'<p style="color:#bfdbfe">No messages found.</p>';
+  messages.forEach(m=>{
+    const d=document.createElement('div');d.style.cssText='padding:9px 11px;border-radius:10px;max-width:95%;background:'+(m.direction==='outgoing'?'#123d65':'#172554')+';justify-self:'+(m.direction==='outgoing'?'end':'start');
+    const label=m.direction==='outgoing'?'You · Admin':'Customer';
+    d.innerHTML=`<small style="color:#93c5fd">${label} · ${new Date(m.created_at).toLocaleString()}</small><div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m.message_text||'['+m.message_type+']')}</div>`;
+    box.append(d);
+  });
+  box.scrollTop=box.scrollHeight;
+  $('supportReplyForm').hidden=false;
+}
+$('refreshSupport')?.addEventListener('click',loadSupport);
+$('supportReplyForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!selectedSupportCustomer)return;
+  const reply=$('supportReplyText').value.trim();if(!reply)return;
+  const btn=$('supportReplySend');btn.disabled=true;$('supportMsg').textContent='Sending…';
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    const response=await fetch(SB_URL+'/functions/v1/admin-send-reply',{
+      method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':SB_KEY},
+      body:JSON.stringify({customer_chat_id:selectedSupportCustomer,text:reply})
+    });
+    const result=await response.json();
+    if(!response.ok||!result.ok)throw new Error(result.error||'Could not send reply.');
+    $('supportReplyText').value='';$('supportMsg').textContent='Reply sent ✓';$('supportMsg').className='msg ok';await loadSupport();
+  }catch(err){$('supportMsg').textContent=err.message||String(err);$('supportMsg').className='msg bad'}
+  btn.disabled=false;
+});
+
+const PROFILE_PATH='profile/profile.png';
+const PROFILE_URL=SB_URL+'/storage/v1/object/public/'+B+'/'+PROFILE_PATH;
+async function loadProfile(){
+  const img=$('profileCurrent');
+  img.src=PROFILE_URL+'?v='+Date.now();img.hidden=false;
+}
+$('profileFile').onchange=()=>{
+  const f=$('profileFile').files[0];
+  if(!f)return;
+  if(!f.type.startsWith('image/')){$('profileMsg').textContent='Choose an image file.';return}
+  $('profilePreview').src=URL.createObjectURL(f);$('profilePreview').hidden=false;
+};
+$('profileUpload').onclick=async()=>{
+  const f=$('profileFile').files[0];
+  if(!f){$('profileMsg').textContent='Please choose a photo first.';return}
+  if(!f.type.startsWith('image/')){$('profileMsg').textContent='Choose an image file.';return}
+  const btn=$('profileUpload');btn.disabled=true;$('profileMsg').textContent='Uploading…';
+  try{
+    const old=await sb.storage.from(B).remove([PROFILE_PATH]);
+    if(old.error && !/not found|object not found/i.test(old.error.message)) throw old.error;
+    const file=await shrink(f);
+    const up=await sb.storage.from(B).upload(PROFILE_PATH,file,{upsert:false,contentType:file.type||'image/png'});
+    if(up.error) throw up.error;
+    $('profileMsg').textContent='Profile photo updated ✓ Refresh the public website.';$('profileMsg').className='msg ok';
+    $('profileFile').value='';$('profilePreview').hidden=true;await loadProfile();
+  }catch(err){$('profileMsg').textContent=err.message||String(err);$('profileMsg').className='msg bad'}
+  btn.disabled=false;
+};
+
+async function auth(){
+  const {data}=await sb.auth.getSession();const u=data.session?.user;
+  if(u&&u.id===ADMIN_UID){$('login').hidden=true;$('dash').hidden=false;await load();await loadProfile();await loadRequests();await loadReviews();await loadSupport()}
+  else{if(u){await sb.auth.signOut();$('lmsg').textContent='This account is not authorized as the site administrator.';$('lmsg').className='msg bad'}
+    $('login').hidden=false;$('dash').hidden=true}
+}
+$('login').addEventListener('submit',async e=>{
+  e.preventDefault();$('lmsg').textContent='Signing in…';$('lmsg').className='msg';
+  const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('pass').value});
+  if(error){$('lmsg').textContent=/failed to fetch/i.test(error.message)?'Cannot reach Supabase. Check internet/VPN, or restore the paused project.':error.message;$('lmsg').className='msg bad';return}
+  if(data.user.id!==ADMIN_UID){await sb.auth.signOut();$('lmsg').textContent='This account is not authorized as the site administrator.';$('lmsg').className='msg bad';return}
+  $('pass').value='';$('lmsg').textContent='';await auth();
+});
+$('out').onclick=async()=>{await sb.auth.signOut();resetForm();await auth()};
+await checkConn();await auth();
+</script>
+
+</body></html>
